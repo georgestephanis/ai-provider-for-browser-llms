@@ -34,15 +34,26 @@ function setStatus( text ) {
 /**
  * Names the browser's model for the AI Client's model metadata.
  *
+ * Only a label: the provider works with any browser that has the Prompt API.
+ * Browsers we don't recognise get a generic name rather than a wrong guess.
+ *
  * @return {string} A display name.
  */
 function modelName() {
-	const brands =
-		( navigator.userAgentData && navigator.userAgentData.brands ) || [];
-	const isEdge =
-		brands.some( ( b ) => /Edge/.test( b.brand ) ) ||
-		/\bEdg\//.test( navigator.userAgent );
-	return isEdge ? 'Aion Instruct (Edge)' : 'Gemini Nano (Chrome)';
+	const brands = (
+		( navigator.userAgentData && navigator.userAgentData.brands ) ||
+		[]
+	).map( ( b ) => b.brand );
+	if (
+		brands.includes( 'Microsoft Edge' ) ||
+		/\bEdg\//.test( navigator.userAgent )
+	) {
+		return 'Aion Instruct (Edge)';
+	}
+	if ( brands.includes( 'Google Chrome' ) ) {
+		return 'Gemini Nano (Chrome)';
+	}
+	return 'Browser built-in model';
 }
 
 async function loadBlueprint() {

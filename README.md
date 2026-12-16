@@ -18,6 +18,8 @@ It opens the block editor. Write a few paragraphs and use the AI plugin's sugges
 | Edge | Aion Instruct | Developer preview from Edge 158: turn on the Prompt API in `edge://flags`. |
 | Safari, Firefox | none | WebKit and Mozilla oppose the Prompt API; neither offers a model to web pages. |
 
+Nothing here is tied to a particular browser: the page checks whether `LanguageModel` exists and what `LanguageModel.availability()` returns. Any other browser that ships the Prompt API works without changes. Only the model's display name is browser-specific, and unrecognised browsers get a generic one.
+
 If your browser has no model, WordPress still works. The provider simply reports itself as not configured.
 
 ## How it works
