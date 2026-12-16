@@ -135,6 +135,29 @@ async function onMessage( data ) {
 	}
 }
 
+/**
+ * Browser-specific setup hints, shown when the model isn't ready.
+ *
+ * The plugin only relies on the standard Prompt API; these just tell people
+ * where their browser hides the switches. Unknown browsers get no hint.
+ *
+ * @param {string} state The availability state.
+ * @return {string} A hint, or ''.
+ */
+function setupHint( state ) {
+	const name = modelName();
+	if ( state === 'unavailable' && name.includes( 'Edge' ) ) {
+		return 'In Edge, enable "Prompt API" in edge://flags and restart; edge://on-device-internals shows why the model is unavailable.';
+	}
+	if ( state === 'unavailable' && name.includes( 'Chrome' ) ) {
+		return 'chrome://on-device-internals shows why the model is unavailable (often disk space or hardware).';
+	}
+	if ( state === 'downloading' && name.includes( 'Chrome' ) ) {
+		return 'chrome://on-device-internals shows the download progress.';
+	}
+	return '';
+}
+
 async function showState() {
 	const state = await engine.availability();
 	const text = {
@@ -142,10 +165,13 @@ async function showState() {
 		downloadable:
 			'Your browser supports a built-in model, but it has not been downloaded yet.',
 		downloading: 'Your browser is downloading its built-in model…',
-		unavailable:
-			'This browser has no built-in model (Prompt API). Try a recent desktop Chrome, or Edge with the Prompt API flag on.',
+		unavailable: engine.isSupported()
+			? "Your browser has the Prompt API, but its model can't run here right now."
+			: 'This browser has no built-in model (Prompt API).',
 	}[ state ];
-	setStatus( text || state );
+	const hint = setupHint( state );
+	setStatus( [ text || state, hint ].filter( Boolean ).join( ' ' ) );
+	document.getElementById( 'help' ).hidden = state === 'available';
 	downloadButton.hidden = state !== 'downloadable';
 	if ( state === 'downloading' ) {
 		setTimeout( showState, 5000 );

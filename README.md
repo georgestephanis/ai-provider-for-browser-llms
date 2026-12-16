@@ -22,6 +22,42 @@ Nothing here is tied to a particular browser: the page checks whether `LanguageM
 
 If your browser has no model, WordPress still works. The provider simply reports itself as not configured.
 
+## Setting up your browser
+
+The plugin only needs the standard Prompt API. How you get a browser model differs by browser, so the steps for the ones we know of are below. The page header links here when your browser isn't ready.
+
+### Chrome (desktop)
+
+1. Use a recent Chrome. The Prompt API is available to web pages from Chrome 148.
+2. Check the hardware requirements:
+   - Windows 10 or 11, macOS 13 or later, Linux, or a Chromebook Plus.
+   - At least 22 GB free on the drive holding your Chrome profile. Chrome deletes the model if free space drops below 10 GB.
+   - Either a GPU with more than 4 GB of video memory, or 16 GB of RAM and at least 4 CPU cores.
+3. Open the test page and click **Download the browser model** in the header. Chrome only starts the download from a click, and it takes a while (several GB, on an unmetered connection).
+4. To check progress, or to see why the model is unavailable, open `chrome://on-device-internals`.
+
+Chrome 160 and later remove the model if it hasn't been used for 45 days. The Download button brings it back.
+
+### Microsoft Edge
+
+1. Use Edge 158 or later (Edge 159 or later on Linux).
+2. Open `edge://flags`, search for **Prompt API**, set it to **Enabled**, and restart Edge. This also turns on **Settings → Copilot and AI → On-device AI**, which is off by default in Canary, Dev and Beta.
+3. Check the hardware requirements:
+   - Windows 10 or 11, macOS 13.3 or later, or 64-bit Linux with Vulkan drivers.
+   - At least 20 GB free on the drive holding your profile.
+   - A GPU with 3 GB or more of video memory.
+4. Open `edge://on-device-internals` to check status. **Device performance class** should be Medium or higher.
+
+Edge's model can also be blocked by the enterprise policies `GenAILocalFoundationalModelSettings` or `ComponentUpdatesEnabled`.
+
+### Other browsers
+
+Safari and Firefox don't offer a model to web pages today. If they, or any other browser, ship the Prompt API, the test page will use it with no changes.
+
+### Checking it from the console
+
+In the page's developer console, `await LanguageModel.availability()` should return `"available"`. `"downloadable"` means the model isn't downloaded yet; `"unavailable"` means the browser or hardware can't run it.
+
 ## How it works
 
 The browser exposes its model as `LanguageModel` (the [Prompt API](https://developer.chrome.com/docs/ai/prompt-api)). WordPress's AI Client runs in PHP. In Playground, PHP runs in your browser too, and php-wasm provides `post_message_to_js()`: PHP sends a string to JavaScript and waits for the reply.
