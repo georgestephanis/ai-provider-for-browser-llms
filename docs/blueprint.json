@@ -1,0 +1,47 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Browser LLM for the WordPress AI Client",
+		"description": "WordPress with the AI plugin, using the language model built into your browser. Open it through the host page in this repository: plain playground.wordpress.net cannot reach the browser model.",
+		"author": "georgestephanis"
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/wp-admin/post-new.php",
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/georgestephanis/ai-provider-for-browser-llms",
+				"ref": "main"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "ai-provider-for-browser-llms"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "ai"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"wpai_feature_title-generation_enabled": true,
+				"wpai_feature_excerpt-generation_enabled": true,
+				"wpai_feature_summarization_enabled": true,
+				"wpai_feature_meta-description_enabled": true
+			}
+		}
+	]
+}
