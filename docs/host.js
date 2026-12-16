@@ -9,7 +9,7 @@
  *
  * URL parameters:
  * - `blueprint-url`: the Blueprint to run. Default `blueprint.json` next to this page.
- * - `plugin-zip`: install this plugin from a zip instead of from GitHub, e.g.
+ * - `plugin-zip`: install this plugin from another zip than the published one, e.g.
  *   for local testing. Fetched by this page, so same-origin or CORS-enabled.
  */
 // eslint-disable-next-line import/no-unresolved
@@ -68,7 +68,7 @@ async function loadBlueprint() {
 			if (
 				data &&
 				typeof data.url === 'string' &&
-				data.url.endsWith( REPO )
+				data.url.includes( REPO )
 			) {
 				step.pluginData = {
 					resource: 'literal',

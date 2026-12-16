@@ -1,0 +1,43 @@
+name: Deploy the Playground host page
+
+# Builds plugin.zip and publishes it with docs/ to GitHub Pages. The Blueprint
+# installs the plugin from that zip: Playground's CORS proxy only serves
+# playground.wordpress.net, so a page embedding Playground can't install from git.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build plugin.zip
+        run: |
+          mkdir -p build/ai-provider-for-browser-llms
+          cp -R plugin.php src LICENSE README.md build/ai-provider-for-browser-llms/
+          (cd build && zip -qr ../docs/plugin.zip ai-provider-for-browser-llms)
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

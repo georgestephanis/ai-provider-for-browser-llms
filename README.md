@@ -43,7 +43,9 @@ On a normal WordPress server, `post_message_to_js()` doesn't exist and the provi
 The host page takes these URL parameters:
 
 - `blueprint-url`: run a different Blueprint. It should install this plugin. For example, `https://georgestephanis.github.io/ai-provider-for-browser-llms/?blueprint-url=https://example.com/my-blueprint.json`.
-- `plugin-zip`: install this plugin from a zip instead of GitHub. The page fetches the zip itself, so it must be same-origin or allow CORS.
+- `plugin-zip`: install this plugin from another zip than the published one. The page fetches the zip itself, so it must be same-origin or allow CORS.
+
+The published `plugin.zip` is built from `main` by `.github/workflows/pages.yml` and deployed with the `docs` folder. The Blueprint installs from that zip rather than from git, because Playground's CORS proxy only serves playground.wordpress.net.
 
 To work on it locally, serve the `docs` folder and point `plugin-zip` at a zip of the plugin:
 

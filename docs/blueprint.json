@@ -15,9 +15,8 @@
 		{
 			"step": "installPlugin",
 			"pluginData": {
-				"resource": "git:directory",
-				"url": "https://github.com/georgestephanis/ai-provider-for-browser-llms",
-				"ref": "main"
+				"resource": "url",
+				"url": "https://georgestephanis.github.io/ai-provider-for-browser-llms/plugin.zip"
 			},
 			"options": {
 				"activate": true,
