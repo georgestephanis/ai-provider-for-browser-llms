@@ -47,7 +47,8 @@ function modelName() {
 
 async function loadBlueprint() {
 	const url = params.get( 'blueprint-url' ) || 'blueprint.json';
-	const response = await fetch( url );
+	// Revalidate: a stale cached Blueprint could point at an old plugin source.
+	const response = await fetch( url, { cache: 'no-cache' } );
 	if ( ! response.ok ) {
 		throw new Error( `Could not load ${ url }: ${ response.status }` );
 	}
